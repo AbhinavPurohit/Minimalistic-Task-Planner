@@ -71,6 +71,39 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .calendar-day.today { box-shadow: inset 0 0 0 2px #198754; font-weight: 700; }
 .calendar-day.today.selected { box-shadow: inset 0 0 0 2px #75d99a; }
 .theme-dark .calendar-day.today { box-shadow: inset 0 0 0 2px #75d99a; }
+/* Small spacing and contrast refinements for the dashboard and calendar. */
+body { line-height: 1.5; }
+.navbar { min-height: 3.5rem; }
+.navbar-brand { font-weight: 650; }
+main > h1 { margin-bottom: .35rem; font-weight: 600; }
+main > p.mb-4 { padding: .45rem 0 .85rem; border-bottom: 1px solid #e9ecef; color: #495057; }
+main section > h2, main aside h2 { font-weight: 600; }
+.form-label { margin-bottom: .35rem; color: #495057; font-size: .92rem; font-weight: 500; }
+.form-control, .form-select { min-height: 2.65rem; }
+.table { margin-bottom: .75rem; border-color: #dee2e6; }
+.table thead th { background: #f6f7f8; color: #343a40; font-size: .9rem; font-weight: 600; }
+.table td, .table th { padding: .55rem .6rem; }
+.table tbody tr:hover > * { background-color: #f8f9fa; }
+td .description { margin-top: .15rem; line-height: 1.35; }
+.status-select { min-width: 7.5rem; }
+.date-panel { background: #fcfcfd; }
+.date-panel > h2 { padding-bottom: .65rem; border-bottom: 1px solid #e9ecef; }
+.date-group h3 { color: #343a40; font-weight: 600; }
+.date-task { padding: .5rem .25rem; }
+.date-task:hover { border-radius: .2rem; background: #f4f6f8; text-decoration: none; }
+.date-task > span { margin-top: .1rem; line-height: 1.35; }
+.calendar-day { align-items: center; }
+.calendar-day.today { color: #146c43; }
+.calendar-day.today.selected { color: inherit; }
+.theme-dark main > p.mb-4, .theme-dark .form-label { color: #ced4da; }
+.theme-dark main > p.mb-4, .theme-dark .date-panel > h2 { border-color: #555; }
+.theme-dark .table thead th { background: #292e33; color: #f1f3f5; }
+.theme-dark .table tbody tr:hover > * { background-color: #292e33; }
+.theme-dark .date-panel { background: #24292d; }
+.theme-dark .date-group h3 { color: #e9ecef; }
+.theme-dark .date-task:hover { background: #30363b; }
+.theme-dark .calendar-day.today { color: #75d99a; }
+.theme-dark .calendar-day.today.selected { color: #e9ecef; }
 @media (max-width: 575.98px) {
   .calendar-weekday, .calendar-day { min-height: 2.25rem; font-size: .85rem; }
   .calendar-day { padding: .25rem; }
