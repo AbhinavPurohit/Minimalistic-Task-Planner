@@ -61,6 +61,13 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .theme-dark .calendar-day.selected { background: #263d58; }
 .theme-dark .calendar-task-link { color: #9ecbff; }
 .theme-dark .task-done .calendar-task-link { color: #adb5bd; }
+.theme-dark { color-scheme: dark; }
+.theme-dark .form-control::placeholder { color: #adb5bd; opacity: 1; }
+.theme-dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+.theme-dark .form-select option { color: #e9ecef; background: #292e33; }
+.theme-dark .table > :not(caption) > * > * { color: #e9ecef; background-color: #202428; border-color: #555; }
+.theme-dark .table thead th { color: #f1f3f5; }
+.theme-dark .table .text-muted { color: #adb5bd !important; }
 @media (max-width: 575.98px) {
   .calendar-weekday, .calendar-day { min-height: 2.25rem; font-size: .85rem; }
   .calendar-day { padding: .25rem; }
