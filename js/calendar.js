@@ -65,6 +65,14 @@ function applyTheme() {
   byId('theme-toggle').textContent = dark ? 'Light mode' : 'Dark mode';
 }
 
+function changeMonth(offset) {
+  const selectedDay = Number(selectedDate.slice(-2));
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + offset, 1);
+  const lastDay = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 0).getDate();
+  selectedDate = localDateString(new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), Math.min(selectedDay, lastDay)));
+  render();
+}
+
 byId('calendar-grid').addEventListener('click', event => {
   const button = event.target.closest('[data-date]');
   if (!button) return;
@@ -73,15 +81,11 @@ byId('calendar-grid').addEventListener('click', event => {
 });
 
 byId('previous-month').addEventListener('click', () => {
-  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
-  selectedDate = localDateString(displayedMonth);
-  render();
+  changeMonth(-1);
 });
 
 byId('next-month').addEventListener('click', () => {
-  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
-  selectedDate = localDateString(displayedMonth);
-  render();
+  changeMonth(1);
 });
 
 byId('current-month').addEventListener('click', () => {

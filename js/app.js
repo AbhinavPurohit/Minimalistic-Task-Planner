@@ -214,5 +214,10 @@ render();
 const taskToEdit = new URLSearchParams(window.location.search).get('edit');
 if (taskToEdit) {
   const task = tasks.find(item => item.id === taskToEdit);
-  if (task) startEditing(task);
+  if (task) {
+    startEditing(task);
+    const editUrl = new URL(window.location.href);
+    editUrl.searchParams.delete('edit');
+    window.history.replaceState(null, '', `${editUrl.pathname}${editUrl.search}${editUrl.hash}`);
+  }
 }
