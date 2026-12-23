@@ -1,6 +1,5 @@
 // Keep all browser storage access in one small helper file.
 const STORAGE_KEY = 'simple-task-planner-tasks';
-const CATEGORY_KEY = 'simple-task-planner-categories';
 const THEME_KEY = 'simple-task-planner-theme';
 const DEFAULT_CATEGORIES = ['Personal', 'College', 'Work', 'Other'];
 
@@ -26,7 +25,7 @@ function normalizeTasks(records) {
     title: typeof task.title === 'string' ? task.title.trim() : '',
     description: typeof task.description === 'string' ? task.description : '',
     dueDate: validStoredDate(task.dueDate) ? task.dueDate : '',
-    category: typeof task.category === 'string' && task.category.trim() ? task.category.trim() : 'Other',
+    category: DEFAULT_CATEGORIES.includes(task.category) ? task.category : 'Other',
     priority: ['Low', 'Medium', 'High'].includes(task.priority) ? task.priority : 'Medium',
     status: ['To Do', 'In Progress', 'Done'].includes(task.status) ? task.status : 'To Do',
     createdAt: Number.isFinite(Number(task.createdAt)) ? Number(task.createdAt) : Date.now()
@@ -39,27 +38,6 @@ function saveTasks(tasks) {
     return true;
   } catch (error) {
     console.error('Could not save tasks to LocalStorage:', error);
-    return false;
-  }
-}
-
-function loadCategories() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CATEGORY_KEY) || '[]');
-    const custom = Array.isArray(saved) ? saved.filter(name => typeof name === 'string') : [];
-    return [...DEFAULT_CATEGORIES, ...custom.filter(name => !DEFAULT_CATEGORIES.includes(name))];
-  } catch {
-    return [...DEFAULT_CATEGORIES];
-  }
-}
-
-function saveCategories(categories) {
-  try {
-    const custom = categories.filter(name => !DEFAULT_CATEGORIES.includes(name));
-    localStorage.setItem(CATEGORY_KEY, JSON.stringify(custom));
-    return true;
-  } catch (error) {
-    console.error('Could not save categories to LocalStorage:', error);
     return false;
   }
 }

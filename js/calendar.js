@@ -48,8 +48,9 @@ function render() {
   for (let blank = 0; blank < offset; blank++) cells += '<div class="calendar-day calendar-blank" role="gridcell"></div>';
   for (let day = 1; day <= daysInMonth; day++) {
     const date = localDateString(new Date(year, month, day));
+    const isToday = date === localDateString(new Date());
     const hasTasks = tasksForDate(date).length > 0;
-    cells += `<button type="button" role="gridcell" class="calendar-day${date === selectedDate ? ' selected' : ''}" data-date="${date}" aria-label="${escapeHtml(formatDate(date))}${hasTasks ? ', tasks scheduled' : ''}" aria-pressed="${date === selectedDate}">${day}${hasTasks ? '<span class="calendar-dot" aria-hidden="true"></span>' : ''}</button>`;
+    cells += `<button type="button" role="gridcell" class="calendar-day${isToday ? ' today' : ''}${date === selectedDate ? ' selected' : ''}" data-date="${date}" aria-label="${escapeHtml(formatDate(date))}${isToday ? ', today' : ''}${hasTasks ? ', tasks scheduled' : ''}"${isToday ? ' aria-current="date"' : ''} aria-pressed="${date === selectedDate}">${day}${hasTasks ? '<span class="calendar-dot" aria-hidden="true"></span>' : ''}</button>`;
   }
   byId('calendar-grid').innerHTML = cells;
   byId('selected-date-label').textContent = formatDate(selectedDate);

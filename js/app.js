@@ -3,13 +3,9 @@ const STATUSES = ['To Do', 'In Progress', 'Done'];
 const byId = id => document.getElementById(id);
 const form = byId('task-form');
 let tasks = normalizeTasks(loadTasks());
-let categories = loadCategories();
+const categories = DEFAULT_CATEGORIES;
 let editingId = null;
 let isSaving = false;
-
-tasks.forEach(task => {
-  if (!categories.includes(task.category)) categories.push(task.category);
-});
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -201,29 +197,6 @@ byId('task-list').addEventListener('change', event => {
 
 byId('date-task-panel').addEventListener('click', editFromLink);
 
-byId('category-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const name = byId('new-category').value.trim();
-  const message = byId('category-message');
-  if (!name) return;
-  if (categories.some(category => category.toLowerCase() === name.toLowerCase())) {
-    message.textContent = 'That category already exists.';
-    return;
-  }
-  const updatedCategories = [...categories, name];
-  if (!saveCategories(updatedCategories)) {
-    message.textContent = 'Could not save the category in this browser.';
-    return;
-  }
-  categories = updatedCategories;
-  renderCategoryChoices();
-  byId('category').value = name;
-  byId('filter-category').value = '';
-  byId('new-category').value = '';
-  message.textContent = `Added category: ${name}`;
-  render();
-});
-
 byId('theme-toggle').addEventListener('click', () => {
   saveTheme(!document.body.classList.contains('theme-dark'));
   applyTheme();
@@ -231,8 +204,6 @@ byId('theme-toggle').addEventListener('click', () => {
 
 window.addEventListener('storage', event => {
   if (event.key === STORAGE_KEY) tasks = normalizeTasks(loadTasks());
-  if (event.key === CATEGORY_KEY) categories = loadCategories();
-  tasks.forEach(task => { if (!categories.includes(task.category)) categories.push(task.category); });
   renderCategoryChoices();
   render();
 });
