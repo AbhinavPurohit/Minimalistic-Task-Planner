@@ -10,6 +10,8 @@ let tasks = savedTasks.filter(task => task && typeof task === 'object' && !Array
   createdAt: Number.isFinite(Number(task.createdAt)) ? Number(task.createdAt) : Date.now()
 })).filter(task => task.title.trim());
 let editingId = null;
+let displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedDate = localDateString(new Date());
 const form = document.querySelector('#task-form');
 const byId = (id) => document.getElementById(id);
 let isSaving = false;
@@ -19,7 +21,7 @@ function esc(value) {
 }
 
 function dateLabel(value) {
-  if (!value) return '—';
+  if (!isValidDate(value)) return '—';
   const [year, month, day] = value.split('-').map(Number);
   return new Date(year, month - 1, day).toLocaleDateString();
 }
@@ -67,11 +69,49 @@ function render() {
   byId('total-count').textContent = tasks.length;
   byId('pending-count').textContent = tasks.filter(t => t.status !== 'Done').length;
   byId('completed-count').textContent = tasks.filter(t => t.status === 'Done').length;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const week = new Date(today); week.setDate(week.getDate() + 7);
-  const upcoming = tasks.filter(t => isValidDate(t.dueDate) && t.status !== 'Done' && new Date(`${t.dueDate}T00:00:00`) >= today && new Date(`${t.dueDate}T00:00:00`) <= week).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  byId('upcoming-list').innerHTML = upcoming.map(t => `<li class="list-group-item">${esc(t.title)} — ${dateLabel(t.dueDate)} (${esc(t.category)})</li>`).join('');
-  byId('upcoming-empty').classList.toggle('d-none', upcoming.length > 0);
+  renderDatePanel();
+  renderCalendar();
+}
+
+function tasksForDate(date) {
+  return tasks.filter(task => task.dueDate === date);
+}
+
+function renderDatePanel() {
+  const datedTasks = tasks.filter(task => isValidDate(task.dueDate)).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const groups = new Map();
+  datedTasks.forEach(task => {
+    if (!groups.has(task.dueDate)) groups.set(task.dueDate, []);
+    groups.get(task.dueDate).push(task);
+  });
+  byId('date-task-panel').innerHTML = [...groups.entries()].map(([date, dateTasks]) => `<section class="date-group">
+    <h3 class="h6 mb-2">${dateLabel(date)}</h3>
+    ${dateTasks.map(task => `<button type="button" class="date-task text-start" data-id="${esc(task.id)}" aria-label="Edit ${esc(task.title)}">
+      <strong>${esc(task.title)}</strong><span>${esc(task.category)} · ${esc(task.priority)} Priority · <span class="status-dot status-${task.status === 'Done' ? 'done' : task.status === 'In Progress' ? 'progress' : 'todo'}"></span>${esc(task.status)}</span>
+    </button>`).join('')}
+  </section>`).join('');
+  byId('date-panel-empty').classList.toggle('d-none', datedTasks.length > 0);
+}
+
+function renderCalendar() {
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+  byId('calendar-month-label').textContent = displayedMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  let cells = weekdays.map(day => `<div class="calendar-weekday" role="columnheader">${day}</div>`).join('');
+  const offset = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let blank = 0; blank < offset; blank++) cells += '<div class="calendar-day calendar-blank" role="gridcell"></div>';
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = localDateString(new Date(year, month, day));
+    const hasTasks = tasksForDate(date).length > 0;
+    cells += `<button type="button" role="gridcell" class="calendar-day${date === selectedDate ? ' selected' : ''}" data-date="${date}" aria-label="${esc(dateLabel(date))}${hasTasks ? ', tasks scheduled' : ''}" aria-pressed="${date === selectedDate}">${day}${hasTasks ? '<span class="calendar-dot" aria-hidden="true"></span>' : ''}</button>`;
+  }
+  byId('calendar-grid').innerHTML = cells;
+  byId('selected-date-label').textContent = dateLabel(selectedDate);
+  const selectedTasks = tasksForDate(selectedDate);
+  byId('selected-date-tasks').innerHTML = selectedTasks.map(task => `<li class="list-group-item d-flex justify-content-between align-items-center gap-2${task.status === 'Done' ? ' task-done' : ''}"><button type="button" class="calendar-task-link" data-id="${esc(task.id)}">${esc(task.title)}</button><span class="small">${esc(task.category)} · ${esc(task.priority)} · ${esc(task.status)}</span></li>`).join('');
+  byId('selected-date-empty').classList.toggle('d-none', selectedTasks.length > 0);
 }
 
 function resetForm() {
@@ -119,11 +159,50 @@ byId('task-list').addEventListener('click', (event) => {
   if (button.classList.contains('delete-button')) {
     if (confirm(`Delete "${task.title}"?`)) { const previousTasks = tasks; tasks = tasks.filter(t => t.id !== task.id); if (persistTasks()) render(); else tasks = previousTasks; }
   } else if (button.classList.contains('edit-button')) {
-    editingId = task.id; byId('title').value = task.title; byId('description').value = task.description; byId('due-date').value = task.dueDate; byId('category').value = task.category; byId('priority').value = task.priority; byId('status').value = task.status;
-    byId('form-heading').textContent = 'Edit Task'; byId('submit-button').textContent = 'Save Changes'; byId('cancel-edit').classList.remove('d-none'); byId('title').focus();
+    startEditing(task);
   } else if (button.classList.contains('complete-button')) {
     const previousStatus = task.status; task.status = 'Done'; if (persistTasks()) render(); else task.status = previousStatus;
   }
+});
+
+function startEditing(task) {
+  editingId = task.id;
+  byId('title').value = task.title; byId('description').value = task.description; byId('due-date').value = task.dueDate; byId('category').value = task.category; byId('priority').value = task.priority; byId('status').value = task.status;
+  byId('form-heading').textContent = 'Edit Task'; byId('submit-button').textContent = 'Save Changes'; byId('cancel-edit').classList.remove('d-none');
+  byId('title').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openTaskFromButton(event) {
+  const button = event.target.closest('[data-id]');
+  if (!button) return;
+  const task = tasks.find(item => item.id === button.dataset.id);
+  if (task) startEditing(task);
+}
+
+byId('date-task-panel').addEventListener('click', openTaskFromButton);
+byId('selected-date-tasks').addEventListener('click', openTaskFromButton);
+byId('calendar-grid').addEventListener('click', event => {
+  const dayButton = event.target.closest('[data-date]');
+  if (!dayButton) return;
+  selectedDate = dayButton.dataset.date;
+  renderCalendar();
+});
+byId('previous-month').addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+  selectedDate = localDateString(displayedMonth);
+  renderCalendar();
+});
+byId('next-month').addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+  selectedDate = localDateString(displayedMonth);
+  renderCalendar();
+});
+byId('current-month').addEventListener('click', () => {
+  const today = new Date();
+  displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  selectedDate = localDateString(today);
+  renderCalendar();
 });
 byId('task-list').addEventListener('change', (event) => {
   if (!event.target.classList.contains('status-select')) return;
