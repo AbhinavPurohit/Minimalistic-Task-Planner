@@ -1,0 +1,10 @@
+body { background: #fff; color: #212529; }
+.navbar-brand { font-weight: 600; }
+td .description { display: block; color: #6c757d; font-size: .875rem; }
+.theme-dark { background: #202428; color: #e9ecef; }
+.theme-dark .navbar { background: #292e33 !important; }
+.theme-dark .navbar-brand, .theme-dark .nav-link { color: #e9ecef; }
+.theme-dark .table { --bs-table-color: #e9ecef; --bs-table-bg: #202428; --bs-table-border-color: #555; }
+.theme-dark .form-control, .theme-dark .form-select { background-color: #292e33; color: #e9ecef; border-color: #555; }
+.theme-dark .list-group-item { background: #292e33; color: #e9ecef; border-color: #555; }
+.theme-dark .text-muted { color: #adb5bd !important; }
