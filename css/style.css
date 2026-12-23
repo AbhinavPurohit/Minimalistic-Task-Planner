@@ -8,3 +8,22 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .theme-dark .form-control, .theme-dark .form-select { background-color: #292e33; color: #e9ecef; border-color: #555; }
 .theme-dark .list-group-item { background: #292e33; color: #e9ecef; border-color: #555; }
 .theme-dark .text-muted { color: #adb5bd !important; }
+.theme-dark a { color: #9ecbff; }
+.theme-dark .btn-primary { color: #fff; background-color: #0b5ed7; border-color: #3d8bfd; }
+.theme-dark .btn-outline-primary { color: #9ecbff; border-color: #6ea8fe; }
+.theme-dark .btn-outline-primary:hover, .theme-dark .btn-outline-primary:focus-visible { color: #14191e; background-color: #9ecbff; }
+.theme-dark .btn-outline-secondary { color: #dee2e6; border-color: #adb5bd; }
+.theme-dark .btn-outline-secondary:hover, .theme-dark .btn-outline-secondary:focus-visible { color: #14191e; background-color: #dee2e6; }
+.theme-dark .btn-outline-success { color: #75d99a; border-color: #75d99a; }
+.theme-dark .btn-outline-success:hover, .theme-dark .btn-outline-success:focus-visible { color: #14191e; background-color: #75d99a; }
+.theme-dark .btn-outline-danger { color: #ff8a94; border-color: #ff8a94; }
+.theme-dark .btn-outline-danger:hover, .theme-dark .btn-outline-danger:focus-visible { color: #14191e; background-color: #ff8a94; }
+.theme-dark .btn:disabled { color: #adb5bd; border-color: #6c757d; opacity: .65; }
+.theme-dark .badge.text-bg-danger { color: #fff !important; background-color: #b02a37 !important; }
+.theme-dark .badge.text-bg-success { color: #fff !important; background-color: #146c43 !important; }
+.theme-dark .badge.text-bg-warning { color: #14191e !important; background-color: #ffda6a !important; }
+.theme-dark .border, .theme-dark .border-bottom { border-color: #555 !important; }
+.theme-dark .form-control:focus, .theme-dark .form-select:focus { color: #fff; background-color: #292e33; border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgb(13 110 253 / 35%); }
+.theme-dark .btn:focus-visible { box-shadow: 0 0 0 .25rem rgb(134 183 254 / 55%); }
+.theme-dark .navbar-toggler { border-color: #adb5bd; }
+.theme-dark .navbar-toggler-icon { filter: invert(1); }

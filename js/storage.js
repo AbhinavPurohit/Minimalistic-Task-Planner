@@ -11,5 +11,11 @@ function loadTasks() {
 }
 
 function saveTasks(tasks) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    return true;
+  } catch (error) {
+    console.error('Could not save tasks to LocalStorage:', error);
+    return false;
+  }
 }
