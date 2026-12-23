@@ -1,0 +1,106 @@
+const byId = id => document.getElementById(id);
+let tasks = normalizeTasks(loadTasks());
+let displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedDate = localDateString(new Date());
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
+function isValidDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
+function localDateString(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function formatDate(value) {
+  if (!isValidDate(value)) return '—';
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString();
+}
+
+function tasksForDate(date) {
+  return tasks.filter(task => task.dueDate === date);
+}
+
+function taskLink(task) {
+  const href = `index.html?edit=${encodeURIComponent(task.id)}#tasks`;
+  const done = task.status === 'Done' ? ' task-done' : '';
+  return `<li class="list-group-item d-flex justify-content-between align-items-center gap-2${done}">
+    <a class="calendar-task-link" href="${href}">${escapeHtml(task.title)}</a>
+    <span class="small">${escapeHtml(task.category)} · ${escapeHtml(task.priority)} · ${escapeHtml(task.status)}</span>
+  </li>`;
+}
+
+function render() {
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+  byId('calendar-month-label').textContent = displayedMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  let cells = weekdays.map(day => `<div class="calendar-weekday" role="columnheader">${day}</div>`).join('');
+  const offset = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let blank = 0; blank < offset; blank++) cells += '<div class="calendar-day calendar-blank" role="gridcell"></div>';
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = localDateString(new Date(year, month, day));
+    const hasTasks = tasksForDate(date).length > 0;
+    cells += `<button type="button" role="gridcell" class="calendar-day${date === selectedDate ? ' selected' : ''}" data-date="${date}" aria-label="${escapeHtml(formatDate(date))}${hasTasks ? ', tasks scheduled' : ''}" aria-pressed="${date === selectedDate}">${day}${hasTasks ? '<span class="calendar-dot" aria-hidden="true"></span>' : ''}</button>`;
+  }
+  byId('calendar-grid').innerHTML = cells;
+  byId('selected-date-label').textContent = formatDate(selectedDate);
+  const selectedTasks = tasksForDate(selectedDate);
+  byId('selected-date-tasks').innerHTML = selectedTasks.map(taskLink).join('');
+  byId('selected-date-empty').classList.toggle('d-none', selectedTasks.length > 0);
+}
+
+function applyTheme() {
+  const dark = loadTheme();
+  document.body.classList.toggle('theme-dark', dark);
+  byId('theme-toggle').textContent = dark ? 'Light mode' : 'Dark mode';
+}
+
+byId('calendar-grid').addEventListener('click', event => {
+  const button = event.target.closest('[data-date]');
+  if (!button) return;
+  selectedDate = button.dataset.date;
+  render();
+});
+
+byId('previous-month').addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+  selectedDate = localDateString(displayedMonth);
+  render();
+});
+
+byId('next-month').addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+  selectedDate = localDateString(displayedMonth);
+  render();
+});
+
+byId('current-month').addEventListener('click', () => {
+  const today = new Date();
+  displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  selectedDate = localDateString(today);
+  render();
+});
+
+byId('theme-toggle').addEventListener('click', () => {
+  saveTheme(!document.body.classList.contains('theme-dark'));
+  applyTheme();
+});
+
+window.addEventListener('storage', event => {
+  if (event.key === STORAGE_KEY) {
+    tasks = normalizeTasks(loadTasks());
+    render();
+  }
+});
+
+applyTheme();
+render();
