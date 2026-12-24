@@ -8,6 +8,7 @@
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+  <!-- basic navbar vibes -->
   <nav class="navbar navbar-expand navbar-light bg-light border-bottom">
     <div class="container">
       <a class="navbar-brand" href="index.html#tasks">Task Planner</a>
@@ -18,34 +19,99 @@
       <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" type="button">Dark mode</button>
     </div>
   </nav>
+
   <main class="container py-4">
     <h1 class="h3">Task Planner</h1>
+    <!-- quick stats bar -->
     <p class="mb-4">Total tasks: <strong id="total-count">0</strong> &nbsp; Pending: <strong id="pending-count">0</strong> &nbsp; Completed: <strong id="completed-count">0</strong></p>
+
     <div class="row g-4">
       <div class="col-lg-8">
+        <!-- same form does both add and edit (work smarter not harder) -->
         <section class="mb-4" aria-labelledby="form-heading">
           <h2 id="form-heading" class="h5">Add Task</h2>
           <form id="task-form" class="row g-2">
-            <div class="col-md-4"><label for="title" class="form-label">Title *</label><input id="title" class="form-control" required maxlength="120"></div>
-            <div class="col-md-4"><label for="description" class="form-label">Description</label><input id="description" class="form-control" maxlength="500"></div>
-            <div class="col-md-2"><label for="due-date" class="form-label">Due date</label><input id="due-date" type="date" class="form-control"></div>
-            <div class="col-md-2"><label for="category" class="form-label">Category</label><select id="category" class="form-select"></select></div>
-            <div class="col-md-2"><label for="priority" class="form-label">Priority</label><select id="priority" class="form-select"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
-            <div class="col-md-2"><label for="status" class="form-label">Status</label><select id="status" class="form-select"><option>To Do</option><option>In Progress</option><option>Done</option></select></div>
-            <div class="col-12"><button id="submit-button" class="btn btn-primary" type="submit">Add Task</button> <button id="cancel-edit" class="btn btn-secondary d-none" type="button">Cancel</button></div>
+            <div class="col-md-4">
+              <label for="title" class="form-label">Title *</label>
+              <input id="title" class="form-control" required maxlength="120">
+            </div>
+            <div class="col-md-4">
+              <label for="description" class="form-label">Description</label>
+              <input id="description" class="form-control" maxlength="500">
+            </div>
+            <div class="col-md-2">
+              <label for="due-date" class="form-label">Due date</label>
+              <input id="due-date" type="date" class="form-control">
+            </div>
+            <div class="col-md-2">
+              <label for="category" class="form-label">Category</label>
+              <select id="category" class="form-select"></select>
+            </div>
+            <div class="col-md-2">
+              <label for="priority" class="form-label">Priority</label>
+              <select id="priority" class="form-select">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label for="status" class="form-label">Status</label>
+              <select id="status" class="form-select">
+                <option>To Do</option>
+                <option>In Progress</option>
+                <option>Done</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button id="submit-button" class="btn btn-primary" type="submit">Add Task</button>
+              <button id="cancel-edit" class="btn btn-secondary d-none" type="button">Cancel</button>
+            </div>
           </form>
         </section>
+
         <section id="tasks" aria-labelledby="tasks-heading">
           <h2 id="tasks-heading" class="h5">Tasks</h2>
+          <!-- search / filter / sort controls -->
           <div class="row g-2 mb-3">
-            <div class="col-md-5"><label class="visually-hidden" for="search">Search by title</label><input id="search" class="form-control" placeholder="Search tasks by title"></div>
-            <div class="col-md-3"><label class="visually-hidden" for="filter-category">Filter category</label><select id="filter-category" class="form-select"></select></div>
-            <div class="col-md-4"><label class="visually-hidden" for="sort">Sort tasks</label><select id="sort" class="form-select"><option value="created">Sort: Creation date (newest)</option><option value="due">Sort: Due date</option><option value="priority">Sort: Priority</option></select></div>
+            <div class="col-md-5">
+              <label class="visually-hidden" for="search">Search by title</label>
+              <input id="search" class="form-control" placeholder="Search tasks by title">
+            </div>
+            <div class="col-md-3">
+              <label class="visually-hidden" for="filter-category">Filter category</label>
+              <select id="filter-category" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+              <label class="visually-hidden" for="sort">Sort tasks</label>
+              <select id="sort" class="form-select">
+                <option value="created">Sort: Creation date (newest)</option>
+                <option value="due">Sort: Due date</option>
+                <option value="priority">Sort: Priority</option>
+              </select>
+            </div>
           </div>
-          <div class="table-responsive"><table class="table table-bordered table-sm align-middle"><thead><tr><th>Task</th><th>Category</th><th>Priority</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="task-list"></tbody></table></div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="task-list"></tbody>
+            </table>
+          </div>
           <p id="empty-message" class="text-muted">No tasks yet.</p>
         </section>
       </div>
+
+      <!-- side panel showing tasks grouped by due date -->
       <aside class="col-lg-4" aria-labelledby="date-panel-heading">
         <section class="date-panel border rounded p-3">
           <h2 id="date-panel-heading" class="h5">Tasks by Date</h2>
@@ -55,6 +121,8 @@
       </aside>
     </div>
   </main>
+
+  <!-- storage.js has to load first or app.js crashes immediately lol -->
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>

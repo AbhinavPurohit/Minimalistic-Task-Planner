@@ -1,6 +1,8 @@
 body { background: #fff; color: #212529; }
 .navbar-brand { font-weight: 600; }
 td .description { display: block; color: #6c757d; font-size: .875rem; }
+
+/* dark mode vibes (bootstrap fights me on literally half of these ngl) */
 .theme-dark { background: #202428; color: #e9ecef; }
 .theme-dark .navbar { background: #292e33 !important; }
 .theme-dark .navbar-brand, .theme-dark .nav-link { color: #e9ecef; }
@@ -27,6 +29,8 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .theme-dark .btn:focus-visible { box-shadow: 0 0 0 .25rem rgb(134 183 254 / 55%); }
 .theme-dark .navbar-toggler { border-color: #adb5bd; }
 .theme-dark .navbar-toggler-icon { filter: invert(1); }
+
+/* right-side due date panel + little status dots */
 .date-panel { border-color: #dee2e6 !important; }
 .date-group + .date-group { border-top: 1px solid #dee2e6; margin-top: .75rem; padding-top: .75rem; }
 .date-task { display: block; width: 100%; border: 0; border-bottom: 1px solid #eee; background: transparent; color: inherit; padding: .35rem 0; }
@@ -38,6 +42,8 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .status-todo { background: #6c757d; }
 .status-progress { background: #0d6efd; }
 .status-done { background: #198754; }
+
+/* 7-column calendar grid */
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #dee2e6; border-left: 1px solid #dee2e6; }
 .calendar-weekday, .calendar-day { min-height: 2.75rem; border: 0; border-right: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6; }
 .calendar-weekday { display: grid; place-items: center; background: #f8f9fa; font-size: .85rem; font-weight: 600; }
@@ -48,6 +54,8 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .calendar-dot { position: absolute; bottom: .3rem; width: .38rem; height: .38rem; border-radius: 50%; background: #0d6efd; }
 .calendar-task-link { border: 0; padding: 0; background: transparent; color: #0d6efd; text-align: left; }
 .task-done .calendar-task-link { color: #6c757d; text-decoration: line-through; }
+
+/* dark mode tweaks for date panel + calendar */
 .theme-dark .date-panel { border-color: #555 !important; }
 .theme-dark .date-group + .date-group, .theme-dark .date-task { border-color: #555; }
 .theme-dark .date-task > span { color: #adb5bd; }
@@ -63,6 +71,7 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .theme-dark .task-done .calendar-task-link { color: #adb5bd; }
 .theme-dark { color-scheme: dark; }
 .theme-dark .form-control::placeholder { color: #adb5bd; opacity: 1; }
+/* flip the native calendar icon so it doesn't disappear into the dark void lol */
 .theme-dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
 .theme-dark .form-select option { color: #e9ecef; background: #292e33; }
 .theme-dark .table > :not(caption) > * > * { color: #e9ecef; background-color: #202428; border-color: #555; }
@@ -71,7 +80,8 @@ td .description { display: block; color: #6c757d; font-size: .875rem; }
 .calendar-day.today { box-shadow: inset 0 0 0 2px #198754; font-weight: 700; }
 .calendar-day.today.selected { box-shadow: inset 0 0 0 2px #75d99a; }
 .theme-dark .calendar-day.today { box-shadow: inset 0 0 0 2px #75d99a; }
-/* Small spacing and contrast refinements for the dashboard and calendar. */
+
+/* random spacing and contrast polish so the UI doesn't look cooked */
 body { line-height: 1.5; }
 .navbar { min-height: 3.5rem; }
 .navbar-brand { font-weight: 650; }
@@ -104,6 +114,8 @@ td .description { margin-top: .15rem; line-height: 1.35; }
 .theme-dark .date-task:hover { background: #30363b; }
 .theme-dark .calendar-day.today { color: #75d99a; }
 .theme-dark .calendar-day.today.selected { color: #e9ecef; }
+
+/* keep calendar cells from looking squished on phones */
 @media (max-width: 575.98px) {
   .calendar-weekday, .calendar-day { min-height: 2.25rem; font-size: .85rem; }
   .calendar-day { padding: .25rem; }

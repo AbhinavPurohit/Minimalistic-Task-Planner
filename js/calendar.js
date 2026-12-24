@@ -1,10 +1,14 @@
+// monthly calendar page — reads the same localStorage tasks as index.html
 const byId = id => document.getElementById(id);
 let tasks = normalizeTasks(loadTasks());
 let displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let selectedDate = localDateString(new Date());
 
+// ngl i probably could've shared these date/escape helpers with app.js, keeping it simple for now
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  return String(value ?? '').replace(/[&<>"']/g, char => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
+  ));
 }
 
 function isValidDate(value) {
@@ -28,6 +32,7 @@ function tasksForDate(date) {
   return tasks.filter(task => task.dueDate === date);
 }
 
+// clicking a task bounces back to index.html with ?edit= so it opens right up
 function taskLink(task) {
   const href = `index.html?edit=${encodeURIComponent(task.id)}#tasks`;
   const done = task.status === 'Done' ? ' task-done' : '';
@@ -41,17 +46,25 @@ function render() {
   const year = displayedMonth.getFullYear();
   const month = displayedMonth.getMonth();
   byId('calendar-month-label').textContent = displayedMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   let cells = weekdays.map(day => `<div class="calendar-weekday" role="columnheader">${day}</div>`).join('');
+
+  // blank spacer cells so the 1st lands on the right weekday
   const offset = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  for (let blank = 0; blank < offset; blank++) cells += '<div class="calendar-day calendar-blank" role="gridcell"></div>';
+  for (let blank = 0; blank < offset; blank++) {
+    cells += '<div class="calendar-day calendar-blank" role="gridcell"></div>';
+  }
+
   for (let day = 1; day <= daysInMonth; day++) {
     const date = localDateString(new Date(year, month, day));
     const isToday = date === localDateString(new Date());
     const hasTasks = tasksForDate(date).length > 0;
+    // little blue dot if anything is due that day
     cells += `<button type="button" role="gridcell" class="calendar-day${isToday ? ' today' : ''}${date === selectedDate ? ' selected' : ''}" data-date="${date}" aria-label="${escapeHtml(formatDate(date))}${isToday ? ', today' : ''}${hasTasks ? ', tasks scheduled' : ''}"${isToday ? ' aria-current="date"' : ''} aria-pressed="${date === selectedDate}">${day}${hasTasks ? '<span class="calendar-dot" aria-hidden="true"></span>' : ''}</button>`;
   }
+
   byId('calendar-grid').innerHTML = cells;
   byId('selected-date-label').textContent = formatDate(selectedDate);
   const selectedTasks = tasksForDate(selectedDate);
@@ -65,6 +78,7 @@ function applyTheme() {
   byId('theme-toggle').textContent = dark ? 'Light mode' : 'Dark mode';
 }
 
+// clamp the day so going from Jan 31 -> Feb doesn't accidentally yeet into March
 function changeMonth(offset) {
   const selectedDay = Number(selectedDate.slice(-2));
   displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + offset, 1);
@@ -100,6 +114,7 @@ byId('theme-toggle').addEventListener('click', () => {
   applyTheme();
 });
 
+// keep in sync if tasks change in another open tab
 window.addEventListener('storage', event => {
   if (event.key === STORAGE_KEY) {
     tasks = normalizeTasks(loadTasks());

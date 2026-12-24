@@ -18,21 +18,30 @@
       <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" type="button">Dark mode</button>
     </div>
   </nav>
+
   <main class="container py-4">
     <h1 class="h3">Calendar</h1>
+
+    <!-- month hopping controls -->
     <div class="d-flex flex-wrap align-items-center gap-2 my-3">
       <button id="previous-month" class="btn btn-outline-secondary btn-sm" type="button">Previous Month</button>
       <button id="current-month" class="btn btn-outline-secondary btn-sm" type="button">Current Month</button>
       <button id="next-month" class="btn btn-outline-secondary btn-sm" type="button">Next Month</button>
     </div>
+
     <h2 id="calendar-month-label" class="h5"></h2>
+    <!-- js/calendar.js builds this whole grid -->
     <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Monthly calendar"></div>
+
+    <!-- tasks for whichever day the user clicked -->
     <section class="mt-4" aria-labelledby="selected-date-heading">
       <h2 id="selected-date-heading" class="h5">Tasks on <span id="selected-date-label"></span></h2>
       <ul id="selected-date-tasks" class="list-group"></ul>
       <p id="selected-date-empty" class="text-muted">No tasks on this date.</p>
     </section>
   </main>
+
+  <!-- load storage first so calendar.js actually has helpers to call -->
   <script src="js/storage.js"></script>
   <script src="js/calendar.js"></script>
 </body>
