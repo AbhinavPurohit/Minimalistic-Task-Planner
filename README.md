@@ -1,6 +1,7 @@
 # Minimalistic Task Planner
 
-#### Video Demo: https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+#### Video Demo: https://youtu.be/OY44-dPpJHc
+#### Website Link: https://abhinavpurohit.github.io/Minimalistic-Task-Planner/
 
 #### Description:
 
