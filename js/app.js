@@ -1,4 +1,10 @@
 // main dashboard logic — tasks, filters, date sidebar, dark mode
+/*
+ * AI Assistance: ChatGPT was used to assist with parts of the
+ * task management functionality, including implementation
+ * approaches, debugging, and code improvements.
+ * The resulting code was reviewed and adapted for this project.
+ */
 const PRIORITIES = ['Low', 'Medium', 'High'];
 const STATUSES = ['To Do', 'In Progress', 'Done'];
 const byId = id => document.getElementById(id);

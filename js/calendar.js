@@ -1,3 +1,9 @@
+/*
+ * AI Assistance: ChatGPT was used to assist with parts of the
+ * calendar functionality, including date handling, calendar
+ * navigation, and task display logic.
+ * The resulting code was reviewed and adapted for this project.
+ */
 // monthly calendar page — reads the same localStorage tasks as index.html
 const byId = id => document.getElementById(id);
 let tasks = normalizeTasks(loadTasks());

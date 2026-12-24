@@ -1,3 +1,8 @@
+/*
+ * AI Assistance: ChatGPT was used to assist with parts of the
+ * LocalStorage implementation and data persistence logic.
+ * The resulting code was reviewed and adapted for this project.
+ */
 // keeping all localStorage stuff in one file so i don't lose my mind
 const STORAGE_KEY = 'simple-task-planner-tasks';
 const THEME_KEY = 'simple-task-planner-theme';
