@@ -54,3 +54,6 @@ Hosted as a static site on GitHub Pages—since all logic and storage live in th
 **Live Application:** https://abhinavpurohit.github.io/Minimalistic-Task-Planner/
 
 **GitHub Repository:** https://github.com/AbhinavPurohit/Minimalistic-Task-Planner
+#### AI Assistance
+
+I used ChatGPT as a learning and development assistant during this project. It helped me understand JavaScript concepts, explore implementation approaches, debug errors, review code, and improve documentation. I reviewed and tested the suggestions and made decisions about the project's features, structure, and implementation. I am responsible for understanding and explaining the submitted code.
