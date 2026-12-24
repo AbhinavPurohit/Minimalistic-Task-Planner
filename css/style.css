@@ -1,0 +1,127 @@
+/*
+ * AI Assistance: ChatGPT was used to assist with CSS styling,
+ * layout improvements, and responsive design refinements.
+ * The suggestions were reviewed and adapted for this project.
+ */
+body { background: #fff; color: #212529; }
+.navbar-brand { font-weight: 600; }
+td .description { display: block; color: #6c757d; font-size: .875rem; }
+
+/* dark mode vibes (bootstrap fights me on literally half of these ngl) */
+.theme-dark { background: #202428; color: #e9ecef; }
+.theme-dark .navbar { background: #292e33 !important; }
+.theme-dark .navbar-brand, .theme-dark .nav-link { color: #e9ecef; }
+.theme-dark .table { --bs-table-color: #e9ecef; --bs-table-bg: #202428; --bs-table-border-color: #555; }
+.theme-dark .form-control, .theme-dark .form-select { background-color: #292e33; color: #e9ecef; border-color: #555; }
+.theme-dark .list-group-item { background: #292e33; color: #e9ecef; border-color: #555; }
+.theme-dark .text-muted { color: #adb5bd !important; }
+.theme-dark a { color: #9ecbff; }
+.theme-dark .btn-primary { color: #fff; background-color: #0b5ed7; border-color: #3d8bfd; }
+.theme-dark .btn-outline-primary { color: #9ecbff; border-color: #6ea8fe; }
+.theme-dark .btn-outline-primary:hover, .theme-dark .btn-outline-primary:focus-visible { color: #14191e; background-color: #9ecbff; }
+.theme-dark .btn-outline-secondary { color: #dee2e6; border-color: #adb5bd; }
+.theme-dark .btn-outline-secondary:hover, .theme-dark .btn-outline-secondary:focus-visible { color: #14191e; background-color: #dee2e6; }
+.theme-dark .btn-outline-success { color: #75d99a; border-color: #75d99a; }
+.theme-dark .btn-outline-success:hover, .theme-dark .btn-outline-success:focus-visible { color: #14191e; background-color: #75d99a; }
+.theme-dark .btn-outline-danger { color: #ff8a94; border-color: #ff8a94; }
+.theme-dark .btn-outline-danger:hover, .theme-dark .btn-outline-danger:focus-visible { color: #14191e; background-color: #ff8a94; }
+.theme-dark .btn:disabled { color: #adb5bd; border-color: #6c757d; opacity: .65; }
+.theme-dark .badge.text-bg-danger { color: #fff !important; background-color: #b02a37 !important; }
+.theme-dark .badge.text-bg-success { color: #fff !important; background-color: #146c43 !important; }
+.theme-dark .badge.text-bg-warning { color: #14191e !important; background-color: #ffda6a !important; }
+.theme-dark .border, .theme-dark .border-bottom { border-color: #555 !important; }
+.theme-dark .form-control:focus, .theme-dark .form-select:focus { color: #fff; background-color: #292e33; border-color: #86b7fe; box-shadow: 0 0 0 .25rem rgb(13 110 253 / 35%); }
+.theme-dark .btn:focus-visible { box-shadow: 0 0 0 .25rem rgb(134 183 254 / 55%); }
+.theme-dark .navbar-toggler { border-color: #adb5bd; }
+.theme-dark .navbar-toggler-icon { filter: invert(1); }
+
+/* right-side due date panel + little status dots */
+.date-panel { border-color: #dee2e6 !important; }
+.date-group + .date-group { border-top: 1px solid #dee2e6; margin-top: .75rem; padding-top: .75rem; }
+.date-task { display: block; width: 100%; border: 0; border-bottom: 1px solid #eee; background: transparent; color: inherit; padding: .35rem 0; }
+.date-task:last-child { border-bottom: 0; }
+.date-task:hover, .calendar-task-link:hover { text-decoration: underline; }
+.date-task strong, .date-task > span { display: block; }
+.date-task > span { color: #6c757d; font-size: .8rem; }
+.status-dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .25rem; vertical-align: .05rem; }
+.status-todo { background: #6c757d; }
+.status-progress { background: #0d6efd; }
+.status-done { background: #198754; }
+
+/* 7-column calendar grid */
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #dee2e6; border-left: 1px solid #dee2e6; }
+.calendar-weekday, .calendar-day { min-height: 2.75rem; border: 0; border-right: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6; }
+.calendar-weekday { display: grid; place-items: center; background: #f8f9fa; font-size: .85rem; font-weight: 600; }
+.calendar-day { position: relative; display: flex; align-items: flex-start; justify-content: center; padding: .35rem; background: #fff; color: inherit; }
+.calendar-day:not(.calendar-blank):hover { background: #f1f3f5; }
+.calendar-day.selected { outline: 2px solid #0d6efd; outline-offset: -2px; background: #eef5ff; }
+.calendar-blank { background: #f8f9fa; }
+.calendar-dot { position: absolute; bottom: .3rem; width: .38rem; height: .38rem; border-radius: 50%; background: #0d6efd; }
+.calendar-task-link { border: 0; padding: 0; background: transparent; color: #0d6efd; text-align: left; }
+.task-done .calendar-task-link { color: #6c757d; text-decoration: line-through; }
+
+/* dark mode tweaks for date panel + calendar */
+.theme-dark .date-panel { border-color: #555 !important; }
+.theme-dark .date-group + .date-group, .theme-dark .date-task { border-color: #555; }
+.theme-dark .date-task > span { color: #adb5bd; }
+.theme-dark .status-progress { background: #6ea8fe; }
+.theme-dark .status-done { background: #75d99a; }
+.theme-dark .calendar-grid { border-color: #555; }
+.theme-dark .calendar-weekday, .theme-dark .calendar-blank { background: #292e33; }
+.theme-dark .calendar-weekday, .theme-dark .calendar-day { border-color: #555; }
+.theme-dark .calendar-day { background: #202428; }
+.theme-dark .calendar-day:not(.calendar-blank):hover { background: #30363b; }
+.theme-dark .calendar-day.selected { background: #263d58; }
+.theme-dark .calendar-task-link { color: #9ecbff; }
+.theme-dark .task-done .calendar-task-link { color: #adb5bd; }
+.theme-dark { color-scheme: dark; }
+.theme-dark .form-control::placeholder { color: #adb5bd; opacity: 1; }
+/* flip the native calendar icon so it doesn't disappear into the dark void lol */
+.theme-dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+.theme-dark .form-select option { color: #e9ecef; background: #292e33; }
+.theme-dark .table > :not(caption) > * > * { color: #e9ecef; background-color: #202428; border-color: #555; }
+.theme-dark .table thead th { color: #f1f3f5; }
+.theme-dark .table .text-muted { color: #adb5bd !important; }
+.calendar-day.today { box-shadow: inset 0 0 0 2px #198754; font-weight: 700; }
+.calendar-day.today.selected { box-shadow: inset 0 0 0 2px #75d99a; }
+.theme-dark .calendar-day.today { box-shadow: inset 0 0 0 2px #75d99a; }
+
+/* random spacing and contrast polish so the UI doesn't look cooked */
+body { line-height: 1.5; }
+.navbar { min-height: 3.5rem; }
+.navbar-brand { font-weight: 650; }
+main > h1 { margin-bottom: .35rem; font-weight: 600; }
+main > p.mb-4 { padding: .45rem 0 .85rem; border-bottom: 1px solid #e9ecef; color: #495057; }
+main section > h2, main aside h2 { font-weight: 600; }
+.form-label { margin-bottom: .35rem; color: #495057; font-size: .92rem; font-weight: 500; }
+.form-control, .form-select { min-height: 2.65rem; }
+.table { margin-bottom: .75rem; border-color: #dee2e6; }
+.table thead th { background: #f6f7f8; color: #343a40; font-size: .9rem; font-weight: 600; }
+.table td, .table th { padding: .55rem .6rem; }
+.table tbody tr:hover > * { background-color: #f8f9fa; }
+td .description { margin-top: .15rem; line-height: 1.35; }
+.status-select { min-width: 7.5rem; }
+.date-panel { background: #fcfcfd; }
+.date-panel > h2 { padding-bottom: .65rem; border-bottom: 1px solid #e9ecef; }
+.date-group h3 { color: #343a40; font-weight: 600; }
+.date-task { padding: .5rem .25rem; }
+.date-task:hover { border-radius: .2rem; background: #f4f6f8; text-decoration: none; }
+.date-task > span { margin-top: .1rem; line-height: 1.35; }
+.calendar-day { align-items: center; }
+.calendar-day.today { color: #146c43; }
+.calendar-day.today.selected { color: inherit; }
+.theme-dark main > p.mb-4, .theme-dark .form-label { color: #ced4da; }
+.theme-dark main > p.mb-4, .theme-dark .date-panel > h2 { border-color: #555; }
+.theme-dark .table thead th { background: #292e33; color: #f1f3f5; }
+.theme-dark .table tbody tr:hover > * { background-color: #292e33; }
+.theme-dark .date-panel { background: #24292d; }
+.theme-dark .date-group h3 { color: #e9ecef; }
+.theme-dark .date-task:hover { background: #30363b; }
+.theme-dark .calendar-day.today { color: #75d99a; }
+.theme-dark .calendar-day.today.selected { color: #e9ecef; }
+
+/* keep calendar cells from looking squished on phones */
+@media (max-width: 575.98px) {
+  .calendar-weekday, .calendar-day { min-height: 2.25rem; font-size: .85rem; }
+  .calendar-day { padding: .25rem; }
+}
